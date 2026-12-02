@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>FinPilot AI · Hướng dẫn sử dụng (1 trang A4)</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 11mm 12mm;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: #18181b;
+      background: #ffffff;
+      font-size: 9.8pt;
+      line-height: 1.42;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid #4f46e5;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+    .brand {
+      font-size: 18pt;
+      font-weight: 800;
+      color: #312e81;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      font-size: 9.5pt;
+      color: #4b5563;
+      margin-top: 2px;
+    }
+    .badge {
+      background: #eef2ff;
+      color: #3730a3;
+      border: 1px solid #c7d2fe;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 8.5pt;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .url-bar {
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .url-bar strong { color: #312e81; font-size: 9.5pt; }
+    .url-link {
+      color: #4f46e5;
+      font-weight: 700;
+      font-size: 10.5pt;
+      text-decoration: underline;
+    }
+    .url-note { font-size: 8.5pt; color: #4b5563; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .card {
+      border: 1px solid #e4e4e7;
+      border-radius: 8px;
+      padding: 9px 11px;
+      background: #fafafa;
+    }
+    .card-primary {
+      border-color: #c7d2fe;
+      background: #f8faff;
+    }
+    .card h2 {
+      font-size: 10.2pt;
+      color: #312e81;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tag {
+      font-size: 7.5pt;
+      background: #4f46e5;
+      color: #fff;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+    .card ol, .card ul {
+      padding-left: 16px;
+      font-size: 9.2pt;
+    }
+    .card li { margin-bottom: 3px; }
+    .cred-box {
+      margin-top: 6px;
+      background: #ffffff;
+      border: 1px dashed #a5b4fc;
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 8.8pt;
+      color: #1e1b4b;
+    }
+    h3.section-title {
+      font-size: 10.5pt;
+      color: #1e1b4b;
+      margin: 8px 0 5px;
+      border-left: 3px solid #4f46e5;
+      padding-left: 7px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 10px;
+      font-size: 9pt;
+    }
+    th, td {
+      border: 1px solid #e4e4e7;
+      padding: 5px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #eef2ff;
+      color: #312e81;
+      font-weight: 700;
+    }
+    .flow-strip {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 8px;
+      padding: 7px 10px;
+      margin-bottom: 9px;
+      font-size: 9pt;
+    }
+    .flow-strip strong { color: #166534; }
+    .footer-notes {
+      border-top: 1px solid #e4e4e7;
+      padding-top: 7px;
+      font-size: 8.5pt;
+      color: #4b5563;
+    }
+    .footer-notes ul { padding-left: 16px; }
+    .footer-notes li { margin-bottom: 2px; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div>
+      <div class="brand">FinPilot AI</div>
+      <div class="subtitle">Trợ lý tài chính cá nhân · Dự báo dòng tiền 45 ngày &amp; Mô phỏng mua sắm an toàn</div>
+    </div>
+    <div class="badge">Chủ đề: Trợ lý AI (Trợ lý tài chính)</div>
+  </header>
+
+  <section class="url-bar">
+    <div>
+      <strong>Đường dẫn dùng thử trực tuyến:</strong>
+      <a class="url-link" href="{{LIVE_URL}}">{{LIVE_URL}}</a>
+    </div>
+    <div class="url-note">Chạy trực tiếp trên trình duyệt điện thoại &amp; máy tính · Không cần cài đặt</div>
+  </section>
+
+  <section class="grid-2">
+    <div class="card card-primary">
+      <h2>Cách 1: Guest Demo 1 chạm <span class="tag">Khuyên dùng</span></h2>
+      <ol>
+        <li>Mở đường dẫn trên, bấm <strong>Trải nghiệm demo</strong>.</li>
+        <li>Chọn 1 trong 3 hồ sơ mẫu: <strong>Sinh viên</strong>, <strong>Người mới đi làm</strong> hoặc <strong>Dòng tiền cần chú ý</strong>.</li>
+        <li>Hệ thống tạo phiên khách cô lập với dữ liệu riêng; thao tác của bạn không ảnh hưởng người khác.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2>Cách 2: Tài khoản dùng thử cố định</h2>
+      <ol>
+        <li>Tại màn hình chính, bấm <strong>Đăng nhập</strong> (góc trên hoặc nút Đăng nhập).</li>
+        <li>Nhập thông tin tài khoản hồ sơ <em>Dòng tiền cần chú ý</em>:</li>
+      </ol>
+      <div class="cred-box">
+        Email: <strong>{{DEMO_EMAIL}}</strong><br />
+        Mật khẩu: <strong>{{DEMO_PASSWORD}}</strong>
+      </div>
+    </div>
+  </section>
+
+  <h3 class="section-title">Năm màn hình chính của FinPilot AI</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 18%;">Màn hình</th>
+        <th>Chức năng chính &amp; Giá trị cốt lõi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Tổng quan</strong></td>
+        <td>Hiển thị số dư ước tính theo mốc khai báo, biểu đồ dự báo dòng tiền 45 ngày (giờ Việt Nam) và cảnh báo sớm khi số dư có nguy cơ xuống dưới mức dự phòng.</td>
+      </tr>
+      <tr>
+        <td><strong>2. Thu chi</strong></td>
+        <td>Thêm giao dịch thủ công, nhập CSV (xem trước &amp; gắn cờ dòng nghi trùng trước khi lưu) và <strong>Quét biên lai bằng AI (Vision OCR)</strong> tạo bản nháp để người dùng sửa rồi lưu.</td>
+      </tr>
+      <tr>
+        <td><strong>3. Mô phỏng</strong></td>
+        <td>So sánh <strong>Mua ngay</strong> vs. <strong>Mua sau</strong> (vào ngày lương hoặc ngày chọn) trên cùng dự báo 45 ngày; chỉ đánh dấu "An toàn" khi mọi ngày đều ≥ 0 và ≥ mức dự phòng.</td>
+      </tr>
+      <tr>
+        <td><strong>4. Trợ lý AI</strong></td>
+        <td>LLM gọi 6 công cụ tài chính tất định (hiển thị thẻ <em>"Dữ liệu đã tra cứu"</em>), giải thích rủi ro bằng số liệu thật và chỉ <strong>đề xuất</strong> chỉnh ngân sách/mục tiêu (chờ bấm <strong>Xác nhận</strong>).</td>
+      </tr>
+      <tr>
+        <td><strong>5. Cài đặt</strong></td>
+        <td>Cập nhật mốc số dư, ngày nhận lương, mức dự phòng tối thiểu, các khoản thu/chi định kỳ, một mục tiêu tiết kiệm và nút <strong>Đặt lại dữ liệu demo</strong>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <section class="flow-strip">
+    <strong>Gợi ý luồng trải nghiệm nhanh trong 60 giây cho Ban giám khảo:</strong>
+    Chọn hồ sơ <em>"Dòng tiền cần chú ý"</em> → xem cảnh báo trên <strong>Tổng quan</strong> → vào <strong>Mô phỏng</strong> thử khoản mua <code>1.500.000 ₫</code> → sang <strong>Trợ lý AI</strong> hỏi <em>"Tại sao mua ngay 1,5 triệu lại rủi ro?"</em> và mở thẻ <em>"Dữ liệu đã tra cứu"</em> để kiểm chứng AI gọi công cụ thật.
+  </section>
+
+  <footer class="footer-notes">
+    <strong>Giới hạn &amp; Minh bạch:</strong>
+    <ul>
+      <li>Hạn mức bảo vệ tài nguyên: tối đa <strong>20 lượt trò chuyện AI</strong> và <strong>5 lượt quét biên lai</strong> mỗi người dùng/ngày (giờ Việt Nam).</li>
+      <li>Toàn bộ số liệu demo là <strong>dữ liệu mẫu tổng hợp</strong>. Ứng dụng không kết nối tài khoản ngân hàng thật, không thực hiện thanh toán/chuyển tiền và không đưa ra lời khuyên đầu tư.</li>
+      <li>Mọi dự báo và mô phỏng là ước tính dựa trên số dư khai báo + lịch sử giao dịch; đăng xuất phiên khách sẽ xóa dữ liệu tạm của phiên đó.</li>
+    </ul>
+  </footer>
+</body>
+</html>

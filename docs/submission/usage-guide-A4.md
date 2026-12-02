@@ -1,6 +1,6 @@
 # FinPilot AI · Hướng dẫn sử dụng (1 trang A4)
 
-**Đường dẫn trực tuyến:** `https://<vercel-domain>.vercel.app` *(điền sau khi deploy Vercel)* · Dùng trực tiếp trên trình duyệt điện thoại hoặc máy tính, không cần cài đặt.
+**Đường dẫn trực tuyến:** `https://finpilot-five-theta.vercel.app` · Dùng trực tiếp trên trình duyệt điện thoại hoặc máy tính, không cần cài đặt.
 **Chủ đề dự thi:** Trợ lý AI — Trợ lý tài chính cá nhân cho sinh viên & người mới đi làm tại Việt Nam.
 
 ## Cách 1: Trải nghiệm nhanh 1 chạm (Khuyên dùng cho Ban giám khảo)

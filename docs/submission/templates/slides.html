@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>FinPilot AI · Slides (10 trang)</title>
+  <style>
+    @page {
+      size: 1280px 720px;
+      margin: 0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: #18181b;
+      background: #ffffff;
+    }
+    .slide {
+      width: 1280px;
+      height: 720px;
+      padding: 46px 56px;
+      page-break-after: always;
+      break-after: page;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%);
+      overflow: hidden;
+    }
+    .slide:last-child { page-break-after: auto; break-after: auto; }
+    .slide-cover {
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #4f46e5 100%);
+      color: #ffffff;
+      justify-content: center;
+      gap: 24px;
+    }
+    .pill {
+      display: inline-block;
+      background: #eef2ff;
+      color: #3730a3;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+    .slide-cover .pill {
+      background: rgba(255,255,255,0.16);
+      color: #e0e7ff;
+      border: 1px solid rgba(255,255,255,0.28);
+    }
+    h1 {
+      font-size: 56px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+    h2 {
+      font-size: 32px;
+      font-weight: 800;
+      color: #1e1b4b;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .lead {
+      font-size: 20px;
+      color: #4b5563;
+      line-height: 1.45;
+    }
+    .slide-cover .lead {
+      color: #e0e7ff;
+      font-size: 23px;
+      max-width: 880px;
+    }
+    .cover-meta {
+      margin-top: 12px;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 16px;
+      color: #c7d2fe;
+    }
+    .cover-meta strong { color: #ffffff; }
+    .cols-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: center;
+      flex: 1;
+    }
+    .cols-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      flex: 1;
+      align-items: stretch;
+    }
+    .box {
+      background: #ffffff;
+      border: 1px solid #e4e4e7;
+      border-radius: 16px;
+      padding: 22px 24px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .box-accent {
+      background: #f5f3ff;
+      border-color: #c7d2fe;
+    }
+    .box h3 {
+      font-size: 20px;
+      color: #312e81;
+      margin-bottom: 10px;
+    }
+    .box ul {
+      padding-left: 20px;
+      font-size: 17px;
+      line-height: 1.55;
+      color: #3f3f46;
+    }
+    .box li { margin-bottom: 8px; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .kpi {
+      background: #ffffff;
+      border: 1px solid #ddd6fe;
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+    .kpi .num {
+      font-size: 30px;
+      font-weight: 800;
+      color: #4f46e5;
+    }
+    .kpi .lbl {
+      font-size: 15px;
+      color: #52525b;
+      margin-top: 4px;
+    }
+    .shot-frame {
+      background: #ffffff;
+      border: 1px solid #d4d4d8;
+      border-radius: 14px;
+      padding: 10px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-height: 490px;
+      overflow: hidden;
+    }
+    .shot-frame img {
+      max-width: 100%;
+      max-height: 465px;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: #71717a;
+      border-top: 1px solid #e4e4e7;
+      padding-top: 12px;
+      margin-top: 12px;
+    }
+    .slide-cover .footer {
+      border-top-color: rgba(255,255,255,0.2);
+      color: #c7d2fe;
+      position: absolute;
+      bottom: 34px;
+      left: 56px;
+      right: 56px;
+    }
+    .code-inline {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: #eef2ff;
+      color: #312e81;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Slide 1: Cover -->
+  <section class="slide slide-cover">
+    <div class="pill">Chủ đề: Trợ lý AI — Trợ lý tài chính cá nhân</div>
+    <h1>FinPilot AI</h1>
+    <p class="lead">Trợ lý quyết định tài chính cá nhân giúp sinh viên và người mới đi làm tại Việt Nam biết trước dòng tiền 45 ngày và ra quyết định mua sắm an toàn.</p>
+    <div class="cover-meta">
+      <div><strong>Sản phẩm trực tuyến:</strong> {{LIVE_URL}}</div>
+      <div><strong>Nền tảng:</strong> Next.js 15 · Supabase RLS · Vercel · Gemini AI</div>
+    </div>
+    <div class="footer">
+      <span>FinPilot AI · Tài liệu mô tả sản phẩm (≤ 10 trang)</span>
+      <span>1 / 10</span>
+    </div>
+  </section>
+
+  <!-- Slide 2: Problem -->
+  <section class="slide">
+    <div>
+      <div class="pill">01 · Vấn đề thực tế</div>
+      <h2>Khoảng trống giữa "số dư hiện tại" và "kỳ lương tiếp theo"</h2>
+      <p class="lead">Sinh viên và người mới đi làm thường chi tiêu cảm tính vì không nhìn thấy các hóa đơn định kỳ sắp đến hạn.</p>
+    </div>
+    <div class="cols-3" style="margin-top: 24px;">
+      <div class="box">
+        <h3>1. Mù mờ dòng tiền ngắn hạn</h3>
+        <ul>
+          <li>App ghi chép truyền thống chỉ thống kê tiền <strong>đã tiêu</strong> trong quá khứ.</li>
+          <li>Người dùng không biết số dư sẽ chạm đáy vào ngày nào trong 30–45 ngày tới.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>2. Quyết định mua sắm rủi ro</h3>
+        <ul>
+          <li>Thấy tài khoản còn 2 triệu nên mua món đồ 1,5 triệu, quên mất tiền trọ &amp; trả góp sắp trừ.</li>
+          <li>Hệ quả: hụt tiền mặt giữa tháng dù cuối tháng có lương.</li>
+        </ul>
+      </div>
+      <div class="box box-accent">
+        <h3>3. Thiếu trợ lý đáng tin cậy</h3>
+        <ul>
+          <li>AI chat thông thường hay "bịa" số liệu hoặc cộng trừ sai tiền.</li>
+          <li>Người dùng cần AI đọc đúng dữ liệu thật và không tự ý thay đổi ngân sách khi chưa được duyệt.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer">
+      <span>FinPilot AI · Vấn đề</span>
+      <span>2 / 10</span>
+    </div>
+  </section>
+
+  <!-- Slide 3: Target Users & 3 Personas -->
+  <section class="slide">
+    <div>
+      <div class="pill">02 · Đối tượng người dùng</div>
+      <h2>Sinh viên &amp; Người mới đi làm tại Việt Nam</h2>
+      <p class="lead">Thiết kế xoay quanh 3 hồ sơ thực tế để Ban giám khảo kiểm chứng ngay không cần nhập liệu từ đầu.</p>
+    </div>
+    <div class="cols-3" style="margin-top: 24px;">
+      <div class="box">
+        <h3>Sinh viên</h3>
+        <ul>
+          <li>Nguồn thu từ gia đình + làm thêm, chi tiêu lặt vặt nhiều.</li>
+          <li><strong>Câu hỏi chính:</strong> Cuối tuần đi chơi hoặc mua tai nghe mới có bị thiếu tiền ăn cuối tháng không?</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Người mới đi làm</h3>
+        <ul>
+          <li>Có lương tháng cố định, tiền trọ, phí sinh hoạt và mục tiêu tiết kiệm đầu đời.</li>
+          <li><strong>Câu hỏi chính:</strong> Cần giữ mức dự phòng bao nhiêu để không ảnh hưởng mục tiêu tiết kiệm?</li>
+        </ul>
+      </div>
+      <div class="box box-accent">
+        <h3>Dòng tiền cần chú ý</h3>
+        <ul>
+          <li>Số dư mỏng (<span class="code-inline">1.700.000 ₫</span>), có lịch trả góp &amp; tiền trọ sắp đến hạn.</li>
+          <li><strong>Câu hỏi chính:</strong> Mua ngay <span class="code-inline">1.500.000 ₫</span> hay đợi đến ngày nhận lương?</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer">
+      <span>FinPilot AI · Đối tượng người dùng</span>
+      <span>3 / 10</span>
+    </div>
+  </section>
+
+  <!-- Slide 4: Solution & 1-Click Experience -->
+  <section class="slide">
+    <div>
+      <div class="pill">03 · Giải pháp</div>
+      <h2>5 màn hình tinh gọn, Mobile-First &amp; Guest Demo 1 chạm</h2>
+    </div>
+    <div class="cols-2" style="margin-top: 16px;">
+      <div class="box">
+        <h3>Trải nghiệm không rào cản</h3>
+        <ul>
+          <li><strong>5 trang trọng tâm:</strong> Tổng quan, Thu chi, Trợ lý AI, Mô phỏng, Cài đặt.</li>
+          <li><strong>Guest Demo cô lập:</strong> Chọn persona là có ngay phiên Supabase ẩn danh riêng, không cần đăng ký, không đụng dữ liệu người khác.</li>
+          <li><strong>Minh bạch:</strong> Dữ liệu mẫu tổng hợp, không kết nối ngân hàng, không chuyển tiền thật.</li>
+        </ul>
+      </div>
+      <div class="shot-frame">
+        <img src="{{SHOT_DASHBOARD_MOBILE}}" alt="Dashboard Mobile 375px" />
+      </div>
+    </div>
+    <div class="footer">
+      <span>FinPilot AI · Giải pháp &amp; Trải nghiệm</span>
+      <span>4 / 10</span>
+    </div>
+  </section>
+
+  <!-- Slide 5: Deterministic Engine -->
+  <section class="slide">
+    <div>
+      <div class="pill">04 · Động cơ tài chính tất định</div>
+      <h2>Nguyên tắc vàng: AI không tự cộng trừ tiền</h2>
+    </div>
+    <div class="cols-2" style="margin-top: 16px;">
+      <div class="box">
+        <h3>Tính toán chính xác theo đồng VNĐ nguyên</h3>
+        <ul>
+          <li><strong>Mốc số dư (Snapshot Anchor):</strong> Số dư hiện tại làm gốc; giao dịch cũ chỉ phục vụ phân tích, không tính trùng.</li>
+          <li><strong>Dự báo 45 ngày (<span class="code-inline">Asia/Ho_Chi_Minh</span>):</strong> Kết hợp khoản định kỳ hàng tháng (tự kẹp ngày 29–31 cho tháng ngắn) và chi tiêu biến đổi trung bình.</li>
+          <li><strong>Thưa dữ liệu:</strong> Tự động fallback sang ước tính người dùng khai báo và gắn nhãn độ tin cậy.</li>
+        </ul>
+      </div>
+      <div class="shot-frame">
+        <img src="{{SHOT_DASHBOARD_DESKTOP}}" alt="Dashboard Desktop 1280px" />
+      </div>
+    </div>
+    <div class="footer">
+      <span>FinPilot AI · Động cơ tài chính tất định</span>
+      <span>5 / 10</span>
+    </div>
+  </section>
+
+  <!-- Slide 6: Purchase Simulator -->
+  <section class="slide">
+    <div>
+      <div class="pill">05 · Mô phỏng quyết định mua sắm</div>
+      <h2>So sánh Mua ngay vs. Mua sau trên cùng đường dự báo</h2>
+    </div>
+    <div class="cols-2" style="margin-top: 16px;">
+      <div class="shot-frame">
+        <img src="{{SHOT_SIMULATOR}}" alt="Simulator Result" />
+      </div>
+      <div class="box box-accent">
+        <h3>Định nghĩa "An toàn" nghiêm ngặt</h3>
+        <ul>
+          <li>Một phương án chỉ được coi là <strong>An toàn</strong> khi số dư dự báo của <strong>tất cả 45 ngày</strong> đều <span class="code-inline">≥ 0</span> VÀ <span class="code-inline">≥ mức dự phòng tối thiểu</span>.</li>
+          <li>Chỉ ra chính xác ngày chạm đáy, số ngày vi phạm mức dự phòng và chênh lệch giữa mua ngay vs. đợi ngày lương.</li>
+          <li>Tất định 100%: chạy lại cùng dữ liệu luôn cho ra cùng một kết quả.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer">
+      <span>FinPilot AI · Mô phỏng Mua ngay vs Mua sau</span>
+      <span>6 / 10</span>
+    </div>
+  </section>
+
+  <!-- Slide 7: AI Assistant Core Value -->
+  <section class="slide">
+    <div>
+      <div class="pill">06 · AI là thành phần cốt lõi</div>
+      <h2>Trợ lý AI gọi công cụ thật &amp; Đề xuất có xác nhận</h2>
+    </div>
+    <div class="cols-2" style="margin-top: 16px;">
+      <div class="box">
+        <h3>Kiến trúc AI đáng tin cậy</h3>
+        <ul>
+          <li><strong>Real Tool Calling (6 công cụ read-only):</strong> <span class="code-inline">forecast_cashflow</span>, <span class="code-inline">simulate_purchase</span>, <span class="code-inline">get_spending_summary</span>, <span class="code-inline">get_financial_snapshot</span>, <span class="code-inline">get_recurring_items</span>, <span class="code-inline">get_savings_goal</span>.</li>
+          <li><strong>Minh bạch nguồn dữ liệu:</strong> Hiển thị thẻ <em>"Dữ liệu đã tra cứu"</em> ngay trong câu trả lời.</li>
+          <li><strong>Human-in-the-loop:</strong> AI chỉ tạo thẻ đề xuất ngân sách/mục tiêu; chỉ ghi DB khi người dùng bấm <strong>Xác nhận</strong>.</li>
+        </ul>
+      </div>
+      <div class="shot-frame">
+        <img src="{{SHOT_ASSISTANT}}" alt="AI Assistant Tool Calling & Proposal" />
+      </div>
+    </div>
+    <div class="footer">
+      <span>FinPilot AI · Trợ lý AI cốt lõi</span>
+      <span>7 / 10</span>
+    </div>
+  </section>
+
+  <!-- Slide 8: Smart Input -->
+  <section class="slide">
+    <div>
+      <div class="pill">07 · Nhập liệu thông minh</div>
+      <h2>Quét biên lai AI Vision &amp; Nhập CSV nguyên tử</h2>
+    </div>
+    <div class="cols-2" style="margin-top: 16px;">
+      <div class="shot-frame">
+        <img src="{{SHOT_RECEIPT}}" alt="AI Receipt Draft" />
+      </div>
+      <div class="box">
+        <h3>Nhanh nhờ AI, an toàn nhờ kiểm duyệt</h3>
+        <ul>
+          <li><strong>Quét biên lai (Gemini Vision):</strong> Đọc ảnh JPEG/PNG/WebP trong bộ nhớ (không lưu ảnh lên server), trích xuất cửa hàng, ngày, tổng tiền VNĐ thành bản nháp có thể chỉnh sửa.</li>
+          <li><strong>Nhập CSV có kiểm soát:</strong> Ánh xạ cột, xem trước toàn bộ dòng hợp lệ/lỗi, gắn cờ dòng nghi trùng và chỉ commit nguyên tử qua RPC khi người dùng xác nhận.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer">
+      <span>FinPilot AI · Nhập liệu thông minh</span>
+      <span>8 / 10</span>
+    </div>
+  </section>
+
+  <!-- Slide 9: Security, Architecture & Verified Testing -->
+  <section class="slide">
+    <div>
+      <div class="pill">08 · Kiến trúc, Bảo mật &amp; Kiểm thử</div>
+      <h2>Cô lập dữ liệu bằng RLS &amp; Kiểm chứng thực tế</h2>
+    </div>
+    <div class="cols-2" style="margin-top: 16px;">
+      <div class="box">
+        <h3>Bảo mật &amp; Vận hành</h3>
+        <ul>
+          <li><strong>Kiến trúc:</strong> Next.js 15 (Vercel <span class="code-inline">bom1</span>) + Supabase PostgreSQL 17.</li>
+          <li><strong>RLS từng dòng:</strong> Cô lập theo <span class="code-inline">auth.uid()</span>; kiểm tra <span class="code-inline">Origin</span> trên mọi route ghi; khóa AI chỉ nằm ở server.</li>
+          <li><strong>Hạn mức server-side:</strong> 20 lượt chat &amp; 5 lượt quét biên lai/ngày (RPC nguyên tử).</li>
+        </ul>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="num">1.810</div>
+          <div class="lbl">Unit &amp; route tests passed (93 files)</div>
+        </div>
+        <div class="kpi">
+          <div class="num">96,9%</div>
+          <div class="lbl">Statement coverage trên Finance Engine</div>
+        </div>
+        <div class="kpi">
+          <div class="num">38 / 38</div>
+          <div class="lbl">Live Supabase RLS / RPC / Quota tests pass</div>
+        </div>
+        <div class="kpi">
+          <div class="num">Live PASS</div>
+          <div class="lbl">Smoke-test E2E trên Vercel (0 lỗi 4xx/5xx)</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer">
+      <span>FinPilot AI · Bảo mật &amp; Kiểm thử</span>
+      <span>9 / 10</span>
+    </div>
+  </section>
+
+  <!-- Slide 10: Live Demo & Roadmap -->
+  <section class="slide">
+    <div>
+      <div class="pill">09 · Trải nghiệm trực tuyến &amp; Định hướng</div>
+      <h2>Sẵn sàng dùng thử ngay hôm nay</h2>
+    </div>
+    <div class="cols-2" style="margin-top: 16px;">
+      <div class="box box-accent">
+        <h3>Thông tin dùng thử cho Ban giám khảo</h3>
+        <ul>
+          <li><strong>Link trực tuyến:</strong> <span class="code-inline">{{LIVE_URL}}</span></li>
+          <li><strong>Cách 1 (Khuyên dùng):</strong> Bấm <em>Trải nghiệm demo</em> → chọn 1 trong 3 hồ sơ mẫu.</li>
+          <li><strong>Cách 2:</strong> Đăng nhập bằng tài khoản dùng thử trong tài liệu HDSD 1 trang A4.</li>
+          <li><strong>Công nghệ:</strong> Next.js 15, TypeScript, Tailwind CSS, Supabase PG 17, Vercel (<span class="code-inline">bom1</span>), Gemini / OpenRouter.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Định hướng phát triển</h3>
+        <ul>
+          <li>Mở rộng đa ví &amp; đồng bộ hóa đơn định kỳ thông minh hơn theo thói quen chi tiêu Việt Nam.</li>
+          <li>Thêm cảnh báo chủ động khi phát hiện chi tiêu bất thường vượt ngưỡng danh mục.</li>
+          <li>Hỗ trợ xuất báo cáo tài chính cá nhân định kỳ theo tháng/quý.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer">
+      <span>FinPilot AI · Trải nghiệm trực tiếp &amp; Định hướng</span>
+      <span>10 / 10</span>
+    </div>
+  </section>
+</body>
+</html>

@@ -13,6 +13,6 @@
 | 3 email demo accounts | Created and verified (credentials in gitignored `.tmp/demo-accounts.env`) |
 | Git remote | `origin` = git@github.com:ngtuananh1909/FinPilot.git (no commit, no push yet) |
 | Hosting | Switched to **Vercel** (owner decision, DECISIONS D25-A1); `vercel.json` pins `bom1` |
-| Public URL | **Not done**: owner imports the repo on Vercel (docs/20) |
+| Public URL | **Live & verified**: https://finpilot-five-theta.vercel.app (Vercel `bom1`, `docs/20`) |
 | Evidence | `docs/evidence/ac-matrix.md`, `docs/evidence/release-summary.md` |
 | Next owner actions | See `docs/evidence/release-summary.md` → "Owner actions, in order" |

@@ -8,7 +8,7 @@ Commands and results of the final run:
 |---|---|
 | `npm run typecheck` | pass |
 | `npm run lint` | pass (0 errors, 0 warnings) |
-| `npm test` | 93 files passed, 2 skipped; **1800 tests passed**, 38 skipped (the 38 are the live suites, run separately below) |
+| `npm test` | 93 files passed, 2 skipped; **1810 tests passed**, 38 skipped (the 38 are the live suites, run separately below) |
 | `npm run test:coverage` (finance engine) | 96.9 % statements, 90.3 % branches |
 | `npm run build` | pass (Next.js 15.5.29) |
 | `npm run test:rls` (live, project `llrxhefrqnjdwlmxozul`) | **38/38 passed**; post-run read-only counts 0 users / 0 rows |
@@ -37,7 +37,7 @@ Commands and results of the final run:
 | AC-15 No key → explicit error, other pages work | **PASS** | route tests (503, no quota) + E2E assistant not-configured state with Dashboard still working |
 | AC-16 Owner A cannot query owner B | **PASS** | live RLS suite incl. PostgREST direct calls, privileged RPCs denied to anon/authenticated |
 | AC-17 375 px, all routes usable, no horizontal scroll | **PASS** (local) | E2E checks scroll width and tap targets on all five routes; screenshots in `docs/evidence/screenshots/` |
-| AC-18 Public Vercel app works without developer laptop | **BLOCKED** | pending Vercel deploy (`docs/20-vercel-release-runbook.md`) + hosted smoke test |
+| AC-18 Public Vercel app works without developer laptop | **PASS** | Live smoke-tested on `https://finpilot-five-theta.vercel.app` (Guest Demo 1-click, email login, 5 pages, Simulator, live Gemini AI tool call, guest reset/logout — 0 console/4xx/5xx errors) |
 
 ## docs/08 validation checklist
 | Item | Status |

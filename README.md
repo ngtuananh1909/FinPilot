@@ -2,7 +2,7 @@
 
 Trợ lý quyết định tài chính cá nhân cho sinh viên và người mới đi làm tại Việt Nam (**Chủ đề dự thi: Trợ lý AI — Trợ lý tài chính**). Ứng dụng web mobile-first, tiếng Việt, 5 trang: **Tổng quan, Thu chi, Trợ lý AI, Mô phỏng, Cài đặt**.
 
-- **Đường dẫn chạy trực tuyến (Vercel):** `https://<vercel-domain>.vercel.app` *(cập nhật sau bước deploy Vercel)*
+- **Đường dẫn chạy trực tuyến (Vercel):** https://finpilot-five-theta.vercel.app
 - **Dùng thử nhanh cho Ban giám khảo:** Mở link trên → bấm **Trải nghiệm demo** (vào ngay 1 chạm, chọn 1 trong 3 hồ sơ mẫu cô lập) **hoặc** bấm **Đăng nhập** với tài khoản dùng thử được ghi trong tài liệu HDSD 1 trang A4.
 
 > Dữ liệu demo là **dữ liệu mẫu tổng hợp**. Ứng dụng không kết nối ngân hàng, không chuyển tiền, không đưa ra lời khuyên đầu tư. Số dư là số dư người dùng tự khai báo; dự báo và mô phỏng là **ước tính**.
