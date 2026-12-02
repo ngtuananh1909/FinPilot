@@ -11,6 +11,7 @@ import { assertReceiptImage, readReceiptBytes } from "@/lib/receipts/upload";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
 /**
  * Body: the raw image bytes with Content-Type image/jpeg | image/png | image/webp (max

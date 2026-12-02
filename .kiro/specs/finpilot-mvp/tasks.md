@@ -71,6 +71,7 @@
 - [x] **T05.2** Produce evidence summary, public-demo script, source README and submission artifact preparation checklist.
   - Evidence: `README.md` (setup, stack, scripts, licenses, AI tools; original pack README kept at `docs/00-spec-pack-readme.md`), `docs/submission/{demo-script,usage-guide-A4,slides-outline,checklist}.md`, `scripts/make-source-zip.sh` (git-tracked files only; BLOCKED until a commit exists). URL and credentials are placeholders.
 - [ ] **T05.3** Configure AWS Amplify secrets/runtime/build **after infrastructure approval**; verify AWS credit, billing alerts and auth redirects.
+  - 2026-11-24: hosting changed to **Vercel** by owner decision (DECISIONS D25-A1). `vercel.json` pins functions to `bom1` (Supabase is in Mumbai); runbook `docs/20-vercel-release-runbook.md`. Amplify files kept for reference.
   - Preparation only (not ticked: infrastructure approval and AWS checks are owner actions): `amplify.yml` (Node 22 via nvm, server env written to `.env.production` without printing), `docs/19-amplify-release-runbook.md` (env names, Supabase redirect URLs, budget alert, smoke test, rollback). No AWS resource created.
 - [ ] **T05.4** Present release plan, expected git push and deployment impact; **STOP for G4 approval**. After approved push to main, verify public app and 3 demo accounts.
   - STOPPED at G4 (2026-11-24): `docs/evidence/release-summary.md` lists changes, risks, costs, rollback and exact owner commands.

@@ -10,6 +10,7 @@ import { assertSameOrigin, readJsonObject } from "@/lib/http/request";
 // Node runtime, never cached, no streaming (Amplify does not support Next.js streaming).
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
 /**
  * Order matters: origin check, verified owner, bounded body, AI configuration (a missing

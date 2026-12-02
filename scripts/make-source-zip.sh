@@ -19,6 +19,10 @@ fi
 echo "$files" | wc -l | xargs echo "files tracked:"
 
 if [[ "${1:-}" == "--write" ]]; then
+  if [[ -n "$(git status --porcelain)" ]]; then
+    echo "REFUSING: working tree has uncommitted changes. Commit all changes before creating finpilot-source.zip from HEAD." >&2
+    exit 4
+  fi
   git archive --format=zip --output=finpilot-source.zip HEAD
   echo "wrote finpilot-source.zip"
 else
