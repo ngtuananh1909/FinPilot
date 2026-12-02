@@ -91,6 +91,11 @@ export function SignupForm({ appUrl }: { appUrl: string }) {
           Đăng nhập
         </Link>
       </p>
+      <p className="text-center text-body-md text-on-surface-variant">
+        <Link href="/" className={`rounded-sm font-medium text-on-surface-variant underline underline-offset-2 hover:text-on-surface ${FOCUS_RING}`}>
+          ← Quay lại Trải nghiệm demo
+        </Link>
+      </p>
     </form>
   );
 }

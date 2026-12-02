@@ -12,6 +12,7 @@
 | E2E (Playwright, 375 px + 1280 px) | 14/14 pass against the live DB |
 | 3 email demo accounts | Created and verified (credentials in gitignored `.tmp/demo-accounts.env`) |
 | Git remote | `origin` = git@github.com:ngtuananh1909/FinPilot.git (no commit, no push yet) |
-| AWS Amplify deployment / public URL | **Not done**: waiting for G4 |
+| Hosting | Switched to **Vercel** (owner decision, DECISIONS D25-A1); `vercel.json` pins `bom1` |
+| Public URL | **Not done**: owner imports the repo on Vercel (docs/20) |
 | Evidence | `docs/evidence/ac-matrix.md`, `docs/evidence/release-summary.md` |
 | Next owner actions | See `docs/evidence/release-summary.md` → "Owner actions, in order" |

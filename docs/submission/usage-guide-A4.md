@@ -1,14 +1,18 @@
 # FinPilot AI · Hướng dẫn sử dụng (1 trang A4)
 
-**Đường dẫn:** `<AMPLIFY_URL>` (điền sau khi phát hành) · Trình duyệt điện thoại hoặc máy tính, không cần cài đặt.
+**Đường dẫn trực tuyến:** `https://<vercel-domain>.vercel.app` *(điền sau khi deploy Vercel)* · Dùng trực tiếp trên trình duyệt điện thoại hoặc máy tính, không cần cài đặt.
+**Chủ đề dự thi:** Trợ lý AI — Trợ lý tài chính cá nhân cho sinh viên & người mới đi làm tại Việt Nam.
 
-## Cách 1: Trải nghiệm nhanh (không cần tài khoản)
-1. Mở đường dẫn, bấm **Trải nghiệm demo**.
-2. Chọn một hồ sơ mẫu: **Sinh viên**, **Người mới đi làm** hoặc **Dòng tiền cần chú ý**.
-3. Mỗi lần chọn tạo một phiên khách riêng với dữ liệu mẫu riêng; thay đổi của bạn không ảnh hưởng người khác.
+## Cách 1: Trải nghiệm nhanh 1 chạm (Khuyên dùng cho Ban giám khảo)
+1. Mở đường dẫn trên, bấm **Trải nghiệm demo**.
+2. Chọn 1 trong 3 hồ sơ mẫu: **Sinh viên**, **Người mới đi làm** hoặc **Dòng tiền cần chú ý**.
+3. Hệ thống tạo phiên khách cô lập với dữ liệu mẫu riêng; thao tác của bạn không ảnh hưởng người khác.
 
-## Cách 2: Tài khoản mẫu (email/mật khẩu)
-Ba tài khoản mẫu được cung cấp riêng theo hướng dẫn của Ban tổ chức (không in trong tài liệu công khai). Bấm **Đăng nhập** và nhập email/mật khẩu được cấp.
+## Cách 2: Đăng nhập bằng tài khoản dùng thử cố định
+1. Tại màn hình chính, bấm **Đăng nhập**.
+2. Nhập tài khoản dùng thử:
+   - **Email:** `<DEMO_EMAIL>` *(inject từ `.tmp/demo-accounts.env` khi xuất PDF)*
+   - **Mật khẩu:** `<DEMO_PASSWORD>` *(inject từ `.tmp/demo-accounts.env` khi xuất PDF)*
 
 ## Năm trang chính
 | Trang | Dùng để |

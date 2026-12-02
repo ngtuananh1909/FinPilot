@@ -23,4 +23,6 @@ next-env.d.ts
 *.tsbuildinfo
 playwright-report/
 test-results/
+submission-out/
+finpilot-source.zip
 .DS_Store

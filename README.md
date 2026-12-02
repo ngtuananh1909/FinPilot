@@ -1,6 +1,9 @@
 # FinPilot AI
 
-Trợ lý quyết định tài chính cá nhân cho sinh viên và người mới đi làm (MoMo Tech Contest 2026, hạng mục AI Assistant). Ứng dụng web mobile-first, tiếng Việt, 5 trang: **Tổng quan, Thu chi, Trợ lý AI, Mô phỏng, Cài đặt**.
+Trợ lý quyết định tài chính cá nhân cho sinh viên và người mới đi làm tại Việt Nam (**Chủ đề dự thi: Trợ lý AI — Trợ lý tài chính**). Ứng dụng web mobile-first, tiếng Việt, 5 trang: **Tổng quan, Thu chi, Trợ lý AI, Mô phỏng, Cài đặt**.
+
+- **Đường dẫn chạy trực tuyến (Vercel):** `https://<vercel-domain>.vercel.app` *(cập nhật sau bước deploy Vercel)*
+- **Dùng thử nhanh cho Ban giám khảo:** Mở link trên → bấm **Trải nghiệm demo** (vào ngay 1 chạm, chọn 1 trong 3 hồ sơ mẫu cô lập) **hoặc** bấm **Đăng nhập** với tài khoản dùng thử được ghi trong tài liệu HDSD 1 trang A4.
 
 > Dữ liệu demo là **dữ liệu mẫu tổng hợp**. Ứng dụng không kết nối ngân hàng, không chuyển tiền, không đưa ra lời khuyên đầu tư. Số dư là số dư người dùng tự khai báo; dự báo và mô phỏng là **ước tính**.
 
@@ -21,10 +24,10 @@ The original specification-pack README is kept at [docs/00-spec-pack-readme.md](
 | AI | One OpenAI-compatible HTTP adapter for Gemini or OpenRouter (no vendor SDK), configured by env |
 | Validation | zod 4 at every boundary |
 | Tests | Vitest 5 (unit, route, static SQL, live RLS), fast-check, Playwright 1.65 (E2E, 375 px and 1280 px) |
-| Hosting | AWS Amplify Hosting (see [docs/19-amplify-release-runbook.md](docs/19-amplify-release-runbook.md)) |
+| Hosting | Vercel, functions in `bom1` (see [docs/20-vercel-release-runbook.md](docs/20-vercel-release-runbook.md)); Amplify runbook kept in docs/19 |
 
 ## Run locally
-Requirements: Node ≥ 22.12, npm, a Supabase project with migrations `supabase/migrations/0001..0003` applied.
+Requirements: Node ≥ 22.12, npm, and a Supabase project with the 3 SQL migrations applied in order (`supabase/migrations/0001_init.sql`, `0002_rls_and_rpc.sql`, `0003_csv_import_commit_rpc.sql`; Anonymous Sign-Ins enabled in Supabase Auth).
 
 ```bash
 npm ci
@@ -69,7 +72,17 @@ docs/              specs, reviews, approval packs, runbooks, evidence
 Owner ids come only from the verified Supabase session (`requireOwner()`); request bodies with `user_id`/`owner` keys are rejected. RLS isolates every row by `auth.uid()`; anonymous guests are the `authenticated` role. Privileged RPCs (quota, reset, CSV commit) are executable by `service_role` only, and the service-role client is created only after the owner is verified. All mutating routes check the `Origin` header. Details: [docs/08-security.md](docs/08-security.md), evidence: [docs/evidence/ac-matrix.md](docs/evidence/ac-matrix.md).
 
 ## Third-party software, assets and AI tools
-- Runtime dependencies (all MIT): next, react, react-dom, @supabase/supabase-js, @supabase/ssr, zod. Dev tools: TypeScript (Apache-2.0), ESLint (MIT), Vitest (MIT), Playwright (Apache-2.0), Tailwind CSS (MIT), fast-check (MIT).
-- Fonts: Alata, Instrument Sans, Red Hat Mono via `next/font/google` (SIL Open Font License). Icons are inline SVG drawn for this project.
-- Visual design reference: Google Stitch export in `design/stitch/exports/v1/` (reference only; UI rebuilt in React).
-- AI tools used to build it: Kiro IDE (agentic coding) and Google Stitch (UI design). At runtime: the Gemini or OpenRouter model configured by the operator.
+
+### Tài nguyên có sẵn (Existing / Pre-existing Assets)
+- Spec pack khởi tạo theo repo (`finpilot_ai_mvp_v1_0_agent_pack.zip`, `docs/00-spec-pack-readme.md`, `docs/01..10`).
+- Bộ dữ liệu mẫu tổng hợp (`mock-data/personas.json`, `recurring-items.json`, `savings-goals.json`, `transactions.csv` → sinh thành `src/lib/demo/generated-fixtures.ts`).
+- Bản tham chiếu giao diện tĩnh từ Google Stitch (`design/stitch/exports/v1/`, chỉ dùng làm visual reference; toàn bộ mã nguồn ứng dụng trong `src/`, `supabase/`, `tests/` được xây dựng cho dự án).
+- Phông chữ `Alata`, `Instrument Sans`, `Red Hat Mono` qua `next/font/google` (SIL Open Font License) và bộ icon inline SVG tự vẽ cho dự án.
+
+### Thư viện mã nguồn mở (Open-Source Libraries — khớp `package.json`)
+- **Runtime dependencies:** `next` `15.5.29` (MIT), `react` `19.1.10` (MIT), `react-dom` `19.1.10` (MIT), `@supabase/supabase-js` `2.119.2` (MIT), `@supabase/ssr` `0.12.7` (MIT), `zod` `4.6.7` (MIT).
+- **Dev & Test dependencies:** `typescript` `5.9.3` (Apache-2.0), `tailwindcss` `3.4.19` (MIT), `postcss` `8.5.33` (MIT), `autoprefixer` `10.7.0` (MIT), `eslint` `9.39.5` (MIT), `eslint-config-next` `15.5.29` (MIT), `@eslint/eslintrc` `3.3.7` (MIT), `vitest` `5.1.1` (MIT), `@vitest/coverage-v8` `5.1.1` (MIT), `fast-check` `4.11.0` (MIT), `@playwright/test` `1.65.1` (Apache-2.0), `@types/node` `22.20.5` (MIT), `@types/react` `19.1.17` (MIT), `@types/react-dom` `19.1.11` (MIT).
+
+### Công cụ AI đã sử dụng (AI Tools Used)
+- **Trong sản phẩm (Runtime AI Core):** OpenAI-compatible HTTP adapter gọi **Google Gemini (`gemini-3.5-flash-lite`)** (hỗ trợ fallback OpenRouter `nvidia/nemotron-3.5-super-vl:free`) cho: (1) Trợ lý tài chính AI với 6 công cụ tất định read-only (`get_financial_snapshot`, `get_spending_summary`, `forecast_cashflow`, `simulate_purchase`, `get_recurring_items`, `get_savings_goal`) và đề xuất chỉnh ngân sách/mục tiêu có bước người dùng **Xác nhận**, (2) Quét biên lai đa phương thức (Receipt Vision OCR) tạo bản nháp có thể chỉnh sửa.
+- **Trong quá trình phát triển (Build-time AI Tools):** Kiro IDE (agentic coding), Google Stitch (UI visual exploration), và Google Antigravity (Gemini / Claude cho kiểm tra E2E, rà soát bảo mật và chuẩn hóa tài liệu nộp bài).

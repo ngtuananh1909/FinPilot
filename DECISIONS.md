@@ -38,6 +38,11 @@
 | D32 | Release | Test → ask permission before push; only approved push to `main` causes Amplify auto-deploy |
 | D33 | Kiro | Model Auto as available; instructions and review gates remain model-independent |
 
+## Amendments
+| ID | Date | Change |
+|---|---|---|
+| D25-A1 | 2026-11-24 | **Owner decision:** hosting moves from AWS Amplify to **Vercel** (owner could not deploy to Amplify). Functions pinned to `bom1` next to the Supabase project in Mumbai. Runbook: `docs/20-vercel-release-runbook.md`. Owner to confirm the contest rules allow non-AWS hosting. |
+
 ## Out of scope (must not creep in)
 Bank account integration, real payment transfers, automated spending on behalf of user, multi-wallet reconciliation, custom ML training, fraud scoring, push/email notification infrastructure, admin analytics portal, separate Goals page, second DB, Kubernetes/microservices, sharing real users' financial data.
 

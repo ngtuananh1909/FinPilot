@@ -9,4 +9,4 @@
 7. **Nhập liệu**: CSV có xem trước và kiểm tra trùng; quét biên lai tạo bản nháp có thể sửa.
 8. **An toàn & riêng tư**: một cơ sở dữ liệu, RLS theo chủ sở hữu, hạn mức 20/5 mỗi ngày, khóa bí mật chỉ ở máy chủ.
 9. **Kiểm thử**: số bài test thực tế (unit/route/RLS live/E2E) lấy từ `docs/evidence/ac-matrix.md` tại thời điểm nộp; không nêu số liệu chưa đo.
-10. **Demo & liên kết**: URL, cách đăng nhập, công nghệ (Next.js 15, Supabase, AWS Amplify, Gemini/OpenRouter).
+10. **Demo & liên kết**: URL Vercel (`https://<vercel-domain>.vercel.app`), hướng dẫn BGK thử 30s (Guest Demo 1 chạm + tài khoản email dùng thử), công nghệ (Next.js 15, Supabase PG 17 + RLS, Vercel `bom1`, Gemini / OpenRouter).

@@ -37,12 +37,12 @@ Commands and results of the final run:
 | AC-15 No key → explicit error, other pages work | **PASS** | route tests (503, no quota) + E2E assistant not-configured state with Dashboard still working |
 | AC-16 Owner A cannot query owner B | **PASS** | live RLS suite incl. PostgREST direct calls, privileged RPCs denied to anon/authenticated |
 | AC-17 375 px, all routes usable, no horizontal scroll | **PASS** (local) | E2E checks scroll width and tap targets on all five routes; screenshots in `docs/evidence/screenshots/` |
-| AC-18 Public Amplify app works without developer laptop | **BLOCKED** | not deployed (G4 not approved); runbook `docs/19-amplify-release-runbook.md` |
+| AC-18 Public Vercel app works without developer laptop | **BLOCKED** | pending Vercel deploy (`docs/20-vercel-release-runbook.md`) + hosted smoke test |
 
 ## docs/08 validation checklist
 | Item | Status |
 |---|---|
-| Guest 1 cannot read guest 2 / demo / real data | PASS (live, guest vs guest); demo accounts pending AC-03 |
+| Guest 1 cannot read guest 2 / demo / real data | PASS (live, guest vs guest + AC-03 demo accounts) |
 | Client cannot read/write another user's `ai_usage_daily`, cannot approve `ai_proposals` | PASS (live: ai_* tables select-only for clients) |
 | Quota not bypassable by concurrent calls | PASS (live 50-way) ; bypass via new anonymous identities remains (owner deferred) |
 | No `AI_API_KEY` / `SUPABASE_SERVICE_ROLE_KEY` in bundle or payload | PASS for the bundle scan; route DTO tests show no secrets; browser network check on the hosted app pending |

@@ -59,10 +59,15 @@ describe("extractReceiptForOwner (quota policy)", () => {
   const draft = { merchant: "Circle K", occurredAt: "2026-11-23T08:15:00+07:00", totalVnd: "45000", category: "food", confidence: 0.8, warnings: [] };
 
   beforeEach(() => {
+    vi.useFakeTimers();
+    vi.setSystemTime(NOW);
     vi.stubEnv("GUEST_SCAN_DAILY_LIMIT", "5");
     db = createMemoryDb();
   });
-  afterEach(() => vi.unstubAllEnvs());
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllEnvs();
+  });
 
   it("returns a draft that requires confirmation, writes no transaction, uses one scan unit", async () => {
     const r = await extractReceiptForOwner(deps(provider(async () => draft)), owner, JPEG, "image/jpeg", NOW);
